@@ -37,6 +37,45 @@
     /* Sprogstyring: Skjul automatisk det sprog, der ikke er aktivt */
     html[lang="da"] [lang="en"] { display: none !important; }
     html[lang="en"] [lang="da"] { display: none !important; }
+
+    /* Sektion for 2027-projekter */
+    .projects-2027 {
+      margin-bottom: 4rem;
+    }
+    .projects-2027-heading {
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+    .projects-2027-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .square-project-card {
+      display: block;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .square-project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+    .square-project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .projects-2027-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 
   <!-- Structured Data (Schema.org) for bedre Google forståelse -->
@@ -107,6 +146,21 @@
   </header>
 
   <main class="page" id="top">
+    <section class="projects-2027" aria-labelledby="projects2027Title">
+      <h2 id="projects2027Title" class="projects-2027-heading">
+        <span lang="da">I 2027 er jeg involveret i</span>
+        <span lang="en">In 2027 I'm involved in</span>
+      </h2>
+      <div class="projects-2027-grid">
+        <a href="https://sciencepavilion.dk/" target="_blank" rel="noopener noreferrer" class="square-project-card" aria-label="Science Pavilion Smukfest">
+          <img src="figures/Science Pavilion Smukfest logo.png" alt="Science Pavilion Smukfest logo">
+        </a>
+        <a href="https://sctt2027.eu/" target="_blank" rel="noopener noreferrer" class="square-project-card" aria-label="Science Comes To Town 2027">
+          <img src="figures/SCTT.jpeg" alt="Science Comes To Town 2027">
+        </a>
+      </div>
+    </section>
+
     <section class="hero" aria-labelledby="moderatorTitle">
       <div class="hero-left">
         <div class="kicker">Moderator & Facilitator</div>
